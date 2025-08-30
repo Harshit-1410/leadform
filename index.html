@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Development Client Form</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="form-wrapper">
+            <div class="form-header">
+                <h1>Website Development Request</h1>
+                <p>Please fill out the form below to help us understand your website needs</p>
+            </div>
+
+            <form id="clientForm" enctype="multipart/form-data">
+                <!-- Client Information Section -->
+                <div class="form-section">
+                    <h2>Client Information</h2>
+                    
+                    <div class="form-group">
+                        <label for="clientName">Client's Name *</label>
+                        <input type="text" id="clientName" name="clientName" placeholder="Enter client's full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="businessName">Business Name *</label>
+                        <input type="text" id="businessName" name="businessName" placeholder="Enter business name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="clientPhone">Client Phone Number *</label>
+                        <input type="tel" id="clientPhone" name="clientPhone" placeholder="Enter client's phone number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="businessPhone">Business Phone Number</label>
+                        <div class="phone-options">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="useClientPhone" name="useClientPhone">
+                                <span class="checkmark"></span>
+                                Use client phone number as business phone
+                            </label>
+                        </div>
+                        <input type="tel" id="businessPhone" name="businessPhone" placeholder="Enter business phone number">
+                        <button type="button" id="addPhoneBtn" class="btn-secondary">+ Add Another Number</button>
+                        <div id="additionalPhones"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" placeholder="Enter email address">
+                    </div>
+                </div>
+
+                <!-- Website Requirements Section -->
+                <div class="form-section">
+                    <h2>Website Requirements</h2>
+                    
+                    <div class="form-group">
+                        <label>Website Type (Select all that apply)</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="websiteType" value="Landing Page">
+                                <span class="checkmark"></span>
+                                Landing Page
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="websiteType" value="E-commerce">
+                                <span class="checkmark"></span>
+                                E-commerce
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="websiteType" value="Web App">
+                                <span class="checkmark"></span>
+                                Web App
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="websiteType" value="Custom Website">
+                                <span class="checkmark"></span>
+                                Custom Website
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Do you have a logo?</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="hasLogo" value="yes" id="hasLogoYes">
+                                <span class="radiomark"></span>
+                                Yes
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="hasLogo" value="no" id="hasLogoNo">
+                                <span class="radiomark"></span>
+                                No
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="logoUploadSection" style="display: none;">
+                        <label for="logoFile">Upload Logo</label>
+                        <input type="file" id="logoFile" name="logoFile" accept="image/*,.pdf,.ai,.eps">
+                        <small>Accepted formats: JPG, PNG, PDF, AI, EPS (Max 5MB)</small>
+                    </div>
+                </div>
+
+                <!-- Project Details Section -->
+                <div class="form-section">
+                    <h2>Project Details</h2>
+                    
+                    <div class="form-group">
+                        <label for="budget">Budget Range</label>
+                        <textarea id="budget" name="budget" placeholder="Please provide your budget range or price expectations for this project"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="projectInfo">Project Information</label>
+                        <textarea id="projectInfo" name="projectInfo" placeholder="Please provide detailed information about your website requirements, features needed, target audience, and any specific preferences or ideas you have in mind"></textarea>
+                    </div>
+                </div>
+
+                <!-- Submit Section -->
+                <div class="form-section">
+                    <div class="submit-group">
+                        <button type="submit" id="submitBtn" class="btn-primary">
+                            <span class="btn-text">Submit Request</span>
+                            <span class="btn-loading" style="display: none;">
+                                <div class="spinner"></div>
+                                Sending...
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Success Message -->
+            <div id="successMessage" class="success-message" style="display: none;">
+                <div class="success-content">
+                    <div class="success-icon">✓</div>
+                    <h3>Thank You!</h3>
+                    <p>Your website development request has been submitted successfully. We'll get back to you soon!</p>
+                </div>
+            </div>
+
+            <!-- Error Message -->
+            <div id="errorMessage" class="error-message" style="display: none;">
+                <div class="error-content">
+                    <div class="error-icon">✕</div>
+                    <h3>Oops! Something went wrong</h3>
+                    <p id="errorText">Please try again or contact us directly.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
